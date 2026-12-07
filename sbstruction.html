@@ -43,7 +43,7 @@
       font-size: 18px;
     }
     .if-invalid{
-      display: grid;
+      display: none;
       padding: 10px;
       border-radius: 20px;
       background: #ff00009a;
@@ -51,6 +51,9 @@
       text-align: center;
       font-weight: 700;
       margin-top: -40px;
+    }
+    .reveal{
+      display: grid;
     }
     .button-container{
       display: flex;
@@ -100,7 +103,7 @@
      <button class="calculate" onclick="divid()">divid (/)</button>
    </div>
   <!-- TEAM BUTTONS PLACEHOLDER -->
-  <h3 class="result">Result: <span id="res">0</span></h3>
+  <h3 class="result">Result: <span id="res"></span></h3>
   <script>
     function add() {
       let a = Number(document.getElementById("num1").value);
@@ -121,9 +124,11 @@
       let a = Number(document.getElementById("num1").value);
       let b = Number(document.getElementById("num2").value);
       if(b === 0){
+        document.querySelector(".if-invalid").classList.add("reveal");
         setTimeout(() => {
-          document.querySelector(".if-invalid").classList.add("reveal");
-        }, 1000);
+          document.querySelector(".if-invalid").classList.remove("reveal");
+          document.getElementById("num2").value = "";
+        }, 2000);
         return;
       }
       document.getElementById("res").innerText = a / b;
