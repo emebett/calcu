@@ -60,7 +60,8 @@
       width: 450px;
       justify-content: space-around;
     }
-    .calculate{
+    .calculate,
+    .reset{
       border: none;
       padding: 10px 25px;
       border-radius: 10px;
@@ -69,11 +70,13 @@
       font-weight: bold;
       font-size: 15px;
     }
-    .calculate:hover{
-      background: #0b6ed8;
+    .calculate:hover,
+    .reset:hover{
+      background: rgb(70, 177, 49);
     }
-    .calculate:active{
-      background: #007bff;
+    .calculate:active,
+    .reset:active{
+      background: rgb(88, 221, 62);
     }
     .result{
       background: rgb(86, 218, 60);
@@ -104,10 +107,11 @@
    </div>
   <!-- TEAM BUTTONS PLACEHOLDER -->
   <h3 class="result">Result: <span id="res"></span></h3>
+  <button class="reset" onclick="erase()">Reset</button>
   <script>
     function add() {
-      let a = Number(document.getElementById("num1").value);
       let b = Number(document.getElementById("num2").value);
+      let a = Number(document.getElementById("num1").value);
       document.getElementById("res").innerText = a + b;
     }
     function multiply() {
@@ -132,6 +136,10 @@
         return;
       }
       document.getElementById("res").innerText = a / b;
+    }
+    function erase(){
+      document.getElementById("num2").value = "";
+      document.getElementById("num1").value = "";
     }
     // TEAM FUNCTIONS PLACEHOLDER
   </script>
